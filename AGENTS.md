@@ -16,7 +16,7 @@ attributes, and icons on a single row inside an `entities` card.
 Lit source under [`src/`](src/) — mixed JavaScript and TypeScript,
 migrating incrementally to TS — bundled by webpack into
 `multiple-entity-row.js` (gitignored; built by CI and attached to
-each GitHub release for HACS and manual installers).
+each GitHub release for Marketplace, HACS and manual installers).
 
 For project context, read in this order:
 
@@ -301,6 +301,6 @@ docker-compose.yml          Local HA testbed (yarn ha:up, port 8130)
 
 - [Home Assistant frontend AGENTS.md][ha-frontend-agents]
 - [Lit documentation](https://lit.dev/docs/)
-- [HACS publishing requirements](https://hacs.xyz/docs/publish/plugin)
+- [Marketplace dashboard publishing guide](https://contributors.home-assistant.io/marketplace/guides/dashboard/)
 
 [ha-frontend-agents]: https://github.com/home-assistant/frontend/blob/dev/AGENTS.md
