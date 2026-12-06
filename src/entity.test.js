@@ -112,6 +112,8 @@ describe('entityName', () => {
     });
 });
 
+const stateObjHpa = { state: '1013.2', attributes: { unit_of_measurement: 'hPa' } };
+
 describe('entityStateDisplay', () => {
     // See https://github.com/benct/lovelace-multiple-entity-row/issues/335 -
     // brightness format converts 0-255 to a 0-100 percentage.
@@ -316,6 +318,29 @@ describe('entityStateDisplay', () => {
         const pctHass = { ...hass, formatEntityState: vi.fn(() => '87.0%') };
         const stateObj = { state: '87.0', attributes: { unit_of_measurement: '%' } };
         expect(entityStateDisplay(pctHass, stateObj, {})).toBe('87.0\u200b%');
+    });
+
+    // HA 2026.11 changed the value/unit separator to a no-break space, which made every
+    // value unbreakable again (#403).
+    it('replaces the no-break space before a unit with a breakable space', () => {
+        const format = (text) => entityStateDisplay({ ...hass, formatEntityState: vi.fn(() => text) }, stateObjHpa, {});
+        expect(format('1013.2\u00a0hPa')).toBe('1013.2 hPa');
+        expect(format('-4,5\u00a0°C')).toBe('-4,5 °C');
+        // Locales that put a space before % (de, fr, ...).
+        expect(format('87,0\u00a0%')).toBe('87,0 %');
+    });
+
+    it('keeps a no-break thousands separator inside the number', () => {
+        const format = (text) => entityStateDisplay({ ...hass, formatEntityState: vi.fn(() => text) }, stateObjHpa, {});
+        expect(format('1\u00a0013,25\u00a0hPa')).toBe('1\u00a0013,25 hPa');
+        expect(format('1\u202f013,25\u00a0hPa')).toBe('1\u202f013,25 hPa');
+        expect(format('1\u00a0013')).toBe('1\u00a0013');
+    });
+
+    it('replaces the no-break space in a formatted attribute value', () => {
+        const attrHass = { ...hass, formatEntityAttributeValue: vi.fn(() => '22.5\u00a0°C') };
+        const stateObj = { state: 'heat', attributes: { current_temperature: 22.5 } };
+        expect(entityStateDisplay(attrHass, stateObj, { attribute: 'current_temperature' })).toBe('22.5 °C');
     });
 
     it('leaves spaced units without a zero-width space', () => {
