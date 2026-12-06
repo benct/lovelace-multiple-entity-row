@@ -5,7 +5,7 @@ Show multiple entity states, attributes and icons on entity rows in Home Assista
 [![GH-release](https://img.shields.io/github/v/release/benct/lovelace-multiple-entity-row.svg?style=flat-square)](https://github.com/benct/lovelace-multiple-entity-row/releases)
 [![GH-downloads](https://img.shields.io/github/downloads/benct/lovelace-multiple-entity-row/total?style=flat-square)](https://github.com/benct/lovelace-multiple-entity-row/releases)
 [![GH-last-commit](https://img.shields.io/github/last-commit/benct/lovelace-multiple-entity-row.svg?style=flat-square)](https://github.com/benct/lovelace-multiple-entity-row/commits/master)
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg?style=flat-square)](https://github.com/hacs)
+[![marketplace_badge](https://img.shields.io/badge/Marketplace-Default-orange.svg?style=flat-square)](https://www.home-assistant.io/integrations/marketplace/)
 
 **NOTE:** This is not a standalone lovelace card, but a row element for the [entities](https://www.home-assistant.io/lovelace/entities/) card.
 
@@ -13,17 +13,24 @@ Requires Home Assistant **2024.4** or newer.
 
 ## Installation
 
-Install using [HACS](https://hacs.xyz/) (recommended):
+Install with the Marketplace or [HACS](https://hacs.xyz/) (recommended). The row is in the default catalog.
 
-[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=benct&repository=lovelace-multiple-entity-row&category=lovelace)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=benct&repository=lovelace-multiple-entity-row&category=plugin)
+
+- **Home Assistant 2026.11 and later:** go to **Settings** > **Marketplace**, search for "Multiple Entity Row", and select **Install**.
+- **Home Assistant 2026.10 and earlier:** search for "Multiple Entity Row" in HACS and select **Download**.
+
+Reload your browser after the install.
 
 If in YAML mode, also add:
 ```yaml
 lovelace:
   resources:
-    - url: /hacsfiles/lovelace-multiple-entity-row/multiple-entity-row.js
+    - url: /local/community/lovelace-multiple-entity-row/multiple-entity-row.js
       type: module
 ```
+
+The older `/hacsfiles/...` path still works, but Home Assistant 2026.11 and later show a repair that tells you to change it.
 
 _OR_ manually add [multiple-entity-row.js](https://github.com/benct/lovelace-multiple-entity-row/releases/latest/download/multiple-entity-row.js)
 to your `<config>/www/` folder and add the following to the `configuration.yaml` file:
