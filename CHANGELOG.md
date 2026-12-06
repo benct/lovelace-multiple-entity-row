@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 
 **Fixed:**
 - `hold_action: none` makes a long press on an entity do nothing again. 4.13.1 ran the tap action instead, so a long press toggled a switch (#471)
+- Rows that are too wide for a narrow/mobile card wrap the unit below the value again. Home Assistant 2026.11 changed the space before the unit to a no-break space, so those rows went past the card edge (#403)
 
 ## 4.13.1
 

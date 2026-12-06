@@ -215,12 +215,17 @@ export const entityName = (hass, stateObj, config) => {
     return stateObj.attributes.friendly_name || computeEntity(stateObj.entity_id) || null;
 };
 
-// HA's formatter attaches % directly to the value in most locales ('87.0%'), making the whole
-// token unbreakable - in this card's dense multi-entity rows that fixes the row's minimum width
-// and clips narrow (mobile) cards instead of wrapping like every spaced unit does (see #403).
-// A zero-width space (\u200b) before the % keeps HA's visual convention but restores the break
-// point that a spaced unit ('87.0 %') naturally has.
-const breakablePercent = (value) => (typeof value === 'string' ? value.replace(/(\d)%/, '$1\u200b%') : value);
+// This card's dense multi-entity rows rely on a break point between value and unit: without one
+// the token fixes the row's minimum width, and a narrow (mobile) card clips instead of wrapping
+// (see #403). HA's formatter removes that break point in two ways, and both are put back here:
+// - % is attached directly to the value in most locales ('87.0%'). A zero-width space (\u200b)
+//   keeps HA's visual convention.
+// - Since HA 2026.11 the separator before every other unit is a no-break space (\u00a0). Only
+//   an nbsp between a digit and a non-digit is the separator: one between digits is a locale's
+//   thousands separator and must stay unbreakable.
+// A browser only uses the break when the row would otherwise overflow.
+const breakableUnit = (value) =>
+    typeof value === 'string' ? value.replace(/(\d)\u00a0(?=\D)/, '$1 ').replace(/(\d)%/, '$1\u200b%') : value;
 
 export const entityStateDisplay = (hass, stateObj, config) => {
     // hass.formatEntityState/formatEntityAttributeValue apply the user's own locale/number-
@@ -320,10 +325,10 @@ export const entityStateDisplay = (hass, stateObj, config) => {
                     : formatNumber(value, hass.locale);
             return `${displayValue}${unit ? ` ${unit}` : ''}`;
         }
-        return breakablePercent(hass.formatEntityAttributeValue(modifiedStateObj, config.attribute));
+        return breakableUnit(hass.formatEntityAttributeValue(modifiedStateObj, config.attribute));
     }
 
-    return breakablePercent(hass.formatEntityState(modifiedStateObj));
+    return breakableUnit(hass.formatEntityState(modifiedStateObj));
 };
 
 // An empty value is a pending `styles` template - drop the declaration rather than emit `key: ;`.
